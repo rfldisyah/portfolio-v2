@@ -1,16 +1,44 @@
-# React + Vite
+# Refaldi Julidinsyah — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Editorial, motion-driven personal portfolio built with React, Vite, Tailwind CSS v4, GSAP (`ScrollTrigger`), and Lenis.
 
-Currently, two official plugins are available:
+## Running Locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Build and lint:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run lint
+npm run build
+```
 
-## Expanding the ESLint configuration
+## Editing Content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+All content is separated from UI components inside `src/data/`:
+
+- `src/data/site.js` — Personal info, bilingual copy (`en` / `id`), social links, `availableToWork` flag, and CV file paths.
+- `src/data/stack.js` — Tech stack groups (`Frontend`, `Backend`, `Tools`) and the exploded-view architecture layers.
+- `src/data/experience.js` — Timeline entries (work, internships, hackathons, education).
+- `src/data/projects.js` — Project list, cover images, stack tags, links, and case-study narratives (`/projects/:slug`).
+
+### Adding a Project
+
+Add a new object to the `projects` array in `src/data/projects.js` with a unique `slug`, `index`, `title`, `shortTitle`, `year`, `role`, `stack`, `summary`, `narrative`, `cover`, `liveUrl`, `repoUrl`, and `slabColor`. It will automatically appear in the Work collage and generate a `/projects/:slug` route.
+
+### Changing the CV
+
+Replace `src/assets/CV_Refaldi_Julidinsyah_EN.pdf` and `src/assets/CV_Refaldi_Julidinsyah_ID.pdf`, or update their imports in `src/data/site.js`.
+
+## Contact Form (EmailJS)
+
+Set the following environment variables in `.env` (and in Vercel Project Settings):
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```

@@ -4,6 +4,8 @@ import GridLines from './components/layout/GridLines';
 import TopNav from './components/layout/TopNav';
 import LeftRail from './components/layout/LeftRail';
 import ScrollProgress from './components/layout/ScrollProgress';
+import CustomCursor from './components/layout/CustomCursor';
+import GrainOverlay from './components/layout/GrainOverlay';
 import IntroScene from './components/scenes/IntroScene';
 import HomePage from './pages/HomePage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
@@ -50,6 +52,8 @@ function AppShell() {
       />
       <LeftRail activeSection={activeLabel} />
       <ScrollProgress />
+      <CustomCursor />
+      <GrainOverlay />
 
       <Routes>
         <Route
