@@ -17,7 +17,7 @@ const SECTION_LABELS = {
   outro: '07 / OUTRO',
 };
 
-export default function HomePage({ lang, lenisRef, onActiveSectionChange }) {
+export default function HomePage({ lang, lenisRef, onActiveSectionChange, introDone = true }) {
   useEffect(() => {
     const sections = document.querySelectorAll('[data-scene]');
     if (!sections.length) return;
@@ -42,7 +42,7 @@ export default function HomePage({ lang, lenisRef, onActiveSectionChange }) {
 
   return (
     <main id="main-content" className="relative z-10">
-      <HeroScene lang={lang} lenisRef={lenisRef} />
+      <HeroScene lang={lang} lenisRef={lenisRef} introDone={introDone} />
       <AboutScene lang={lang} />
       <StackScene lang={lang} />
       <WorkScene lang={lang} />

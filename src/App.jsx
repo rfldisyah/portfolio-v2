@@ -1,9 +1,10 @@
 import { useCallback, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import GridLines from './components/layout/GridLines';
 import TopNav from './components/layout/TopNav';
 import LeftRail from './components/layout/LeftRail';
 import ScrollProgress from './components/layout/ScrollProgress';
+import IntroScene from './components/scenes/IntroScene';
 import HomePage from './pages/HomePage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -16,6 +17,8 @@ function AppShell() {
   const { lang, toggleLang } = useLang();
   const lenisRef = useLenis(true);
 
+  const location = useLocation();
+  const [introDone, setIntroDone] = useState(() => location.pathname !== '/');
   const [activeId, setActiveId] = useState('home');
   const [activeLabel, setActiveLabel] = useState('01 / HOME');
 
@@ -33,6 +36,8 @@ function AppShell() {
       >
         Skip to content
       </a>
+
+      {!introDone && <IntroScene onComplete={() => setIntroDone(true)} />}
 
       <GridLines />
       <TopNav
@@ -53,6 +58,7 @@ function AppShell() {
             <HomePage
               lang={lang}
               lenisRef={lenisRef}
+              introDone={introDone}
               onActiveSectionChange={handleActiveSectionChange}
             />
           }

@@ -91,7 +91,17 @@ export default function TopNav({
                       className="h-1 w-1 rounded-full bg-[var(--accent)]"
                     />
                   )}
-                  <span>{item.label}</span>
+                  <span className="relative inline-block overflow-hidden leading-[1.3]">
+                    <span className="block transition-transform duration-[400ms] ease-[var(--ease-out-expo)] group-hover:-translate-y-full">
+                      {item.label}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-full block transition-transform duration-[400ms] ease-[var(--ease-out-expo)] group-hover:-translate-y-full"
+                    >
+                      {item.label}
+                    </span>
+                  </span>
                 </a>
               );
             })}
