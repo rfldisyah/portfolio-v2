@@ -17,7 +17,7 @@ const SECTION_LABELS = {
   outro: '07 / OUTRO',
 };
 
-function HomePage({ lang, lenisRef, onActiveSectionChange, introDone = true }) {
+function HomePage({ lang, lenisRef, onActiveSectionChange, introDone = true, onReplayIntro }) {
   useLayoutEffect(() => {
     const lenis = lenisRef?.current;
     if (lenis) {
@@ -61,7 +61,7 @@ function HomePage({ lang, lenisRef, onActiveSectionChange, introDone = true }) {
       <WorkScene lang={lang} />
       <ExperienceScene lang={lang} />
       <ContactScene lang={lang} />
-      <OutroScene lang={lang} lenisRef={lenisRef} />
+      <OutroScene lang={lang} lenisRef={lenisRef} onReplayIntro={onReplayIntro} />
     </main>
   );
 }

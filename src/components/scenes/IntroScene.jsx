@@ -31,6 +31,7 @@ export default function IntroScene({ onComplete, lang = 'id' }) {
 
   const handleSkip = useCallback(() => {
     tlRef.current?.kill();
+    sessionStorage.setItem('refaldi_intro_played', '1');
     if (!rootRef.current) {
       onCompleteRef.current?.();
       return;
@@ -143,7 +144,10 @@ export default function IntroScene({ onComplete, lang = 'id' }) {
         .to('.intro-counter, .intro-skip', { opacity: 0, duration: 0.2 }, 3.3)
         .call(
           () => {
-            if (!cancelled) onCompleteRef.current?.();
+            if (!cancelled) {
+              sessionStorage.setItem('refaldi_intro_played', '1');
+              onCompleteRef.current?.();
+            }
           },
           [],
           3.45

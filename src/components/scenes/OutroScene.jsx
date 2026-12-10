@@ -4,7 +4,7 @@ import { siteConfig } from '../../data/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import TextLink from '../ui/TextLink';
 
-export default function OutroScene({ lang, lenisRef }) {
+export default function OutroScene({ lang, lenisRef, onReplayIntro }) {
   const copy = siteConfig.copy[lang].outro;
   const footerRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -124,9 +124,16 @@ export default function OutroScene({ lang, lenisRef }) {
           © {new Date().getFullYear()} {copy.rights}
         </span>
 
-        <TextLink onClick={handleBackToTop} className="text-meta-mono text-[10px]">
-          {copy.backToTop} ↑
-        </TextLink>
+        <div className="flex items-center gap-6">
+          {onReplayIntro && (
+            <TextLink onClick={onReplayIntro} className="text-meta-mono text-[10px] lowercase">
+              {copy.replayIntro}
+            </TextLink>
+          )}
+          <TextLink onClick={handleBackToTop} className="text-meta-mono text-[10px]">
+            {copy.backToTop} ↑
+          </TextLink>
+        </div>
       </div>
     </footer>
   );

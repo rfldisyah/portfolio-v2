@@ -20,9 +20,22 @@ function AppShell() {
   const lenisRef = useLenis(true);
 
   const location = useLocation();
-  const [introDone, setIntroDone] = useState(() => location.pathname !== '/');
+  const [introDone, setIntroDone] = useState(
+    () =>
+      location.pathname !== '/' ||
+      sessionStorage.getItem('refaldi_intro_played') === '1'
+  );
   const [activeId, setActiveId] = useState('home');
   const [activeLabel, setActiveLabel] = useState('01 / HOME');
+
+  const handleReplayIntro = useCallback(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    setIntroDone(false);
+  }, [lenisRef]);
 
   const handleActiveSectionChange = useCallback((id, label) => {
     setActiveId(id);
@@ -64,6 +77,7 @@ function AppShell() {
               lenisRef={lenisRef}
               introDone={introDone}
               onActiveSectionChange={handleActiveSectionChange}
+              onReplayIntro={handleReplayIntro}
             />
           }
         />
