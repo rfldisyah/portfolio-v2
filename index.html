@@ -1,18 +1,32 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo-new.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Refaldi J | Portfolio </title>
-    <meta name="description" content="Portfolio profesional Refaldi Julidinsyah - Software Engineer & Web Developer. Menampilkan pengalaman kerja, proyek terbaru, pendidikan, dan keahlian di bidang pengembangan web modern." />
-    
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <title>Refaldi Julidinsyah — Fullstack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio profesional Refaldi Julidinsyah - Fullstack Developer. Menampilkan pengalaman kerja, proyek terbaru, pendidikan, dan keahlian di bidang pengembangan web modern."
+    />
+    <meta name="theme-color" content="#F7F7F5" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          if (theme === 'dark') root.classList.add('dark');
+          else root.classList.remove('dark');
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0E0E0D' : '#F7F7F5');
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#0b0f19] text-slate-300 font-sans transition-colors duration-300 overflow-x-hidden">
+  <body class="antialiased selection:bg-[var(--accent)] selection:text-[var(--bg)]">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
