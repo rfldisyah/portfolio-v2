@@ -39,7 +39,7 @@ function AppShell() {
         Skip to content
       </a>
 
-      {!introDone && <IntroScene onComplete={() => setIntroDone(true)} />}
+      {!introDone && <IntroScene lang={lang} onComplete={() => setIntroDone(true)} />}
 
       <GridLines />
       <TopNav
@@ -67,7 +67,7 @@ function AppShell() {
             />
           }
         />
-        <Route path="/projects/:slug" element={<ProjectDetailPage lang={lang} />} />
+        <Route path="/projects/:slug" element={<ProjectDetailPage lang={lang} lenisRef={lenisRef} />} />
         <Route path="*" element={<NotFoundPage lang={lang} />} />
       </Routes>
     </div>

@@ -89,7 +89,7 @@ export default function WorkScene({ lang }) {
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-[var(--grid-gutter)] py-24"
     >
       {/* Giant display word */}
-      <div className="relative z-10 mb-12 overflow-hidden">
+      <div className="relative z-10 mb-12 overflow-hidden pb-2">
         <div
           aria-hidden="true"
           className="work-word display-lg whitespace-nowrap text-[var(--ink)]"

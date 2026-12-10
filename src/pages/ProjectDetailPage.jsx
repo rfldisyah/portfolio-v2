@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { gsap, MOTION_TOKENS } from '../lib/gsap';
 import { projects } from '../data/projects';
@@ -7,7 +7,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import OutlinedButton from '../components/ui/OutlinedButton';
 import TextLink from '../components/ui/TextLink';
 
-export default function ProjectDetailPage({ lang }) {
+export default function ProjectDetailPage({ lang, lenisRef }) {
   const { slug } = useParams();
   const copy = siteConfig.copy[lang].work;
   const idx = projects.findIndex((p) => p.slug === slug);
@@ -15,9 +15,18 @@ export default function ProjectDetailPage({ lang }) {
   const mainRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
+  useLayoutEffect(() => {
+    const lenis = lenisRef?.current;
+    if (lenis) {
+      lenis.stop();
+      window.scrollTo(0, 0);
+      lenis.resize();
+      lenis.scrollTo(0, { immediate: true, force: true });
+      lenis.start();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [slug, lenisRef]);
 
   useEffect(() => {
     if (reducedMotion || !project) return;
@@ -66,6 +75,8 @@ export default function ProjectDetailPage({ lang }) {
   const nextProject = projects[(idx + 1) % projects.length];
   const narrative = project.narrative?.[lang];
 
+  const hideBeforeAnim = !reducedMotion ? 'opacity-0 ' : '';
+
   return (
     <main
       ref={mainRef}
@@ -74,14 +85,14 @@ export default function ProjectDetailPage({ lang }) {
     >
       <div className="grid grid-cols-12 gap-y-12">
         {/* Back link */}
-        <div className="detail-reveal col-span-12 lg:col-start-3 lg:col-span-8">
+        <div className={`detail-reveal ${hideBeforeAnim}col-span-12 lg:col-start-3 lg:col-span-8`}>
           <TextLink to="/" className="text-meta-mono text-[11px]">
             ← {copy.backToWork}
           </TextLink>
         </div>
 
         {/* Giant title */}
-        <div className="detail-reveal col-span-12">
+        <div className={`detail-reveal ${hideBeforeAnim}col-span-12`}>
           <h1
             className="font-[family-name:var(--font-display)] font-extrabold lowercase leading-[0.86] tracking-[-0.055em] text-[var(--ink)]"
             style={{ fontSize: 'clamp(3rem, 11vw, 10rem)' }}
@@ -91,7 +102,7 @@ export default function ProjectDetailPage({ lang }) {
         </div>
 
         {/* Meta strip */}
-        <div className="detail-reveal col-span-12 grid grid-cols-2 gap-6 border-y border-[var(--line)] py-6 md:grid-cols-4 lg:col-start-3 lg:col-span-8">
+        <div className={`detail-reveal ${hideBeforeAnim}col-span-12 grid grid-cols-2 gap-6 border-y border-[var(--line)] py-6 md:grid-cols-4 lg:col-start-3 lg:col-span-8`}>
           <div>
             <span className="text-meta-mono block text-[10px] text-[var(--ink-faint)]">
               Year
@@ -119,7 +130,7 @@ export default function ProjectDetailPage({ lang }) {
         </div>
 
         {/* Summary & External Links */}
-        <div className="detail-reveal col-span-12 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:col-start-3 lg:col-span-8">
+        <div className={`detail-reveal ${hideBeforeAnim}col-span-12 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:col-start-3 lg:col-span-8`}>
           <p className="text-body-editorial max-w-[46ch] text-[var(--ink-muted)]">
             {project.summary[lang]}
           </p>
@@ -140,7 +151,12 @@ export default function ProjectDetailPage({ lang }) {
 
         {/* Cover Image */}
         <div className="col-span-12 lg:col-start-3 lg:col-span-8">
-          <div className="detail-cover overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--bg-elevated)]">
+          <div
+            className={
+              'detail-cover overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--bg-elevated)] ' +
+              (!reducedMotion ? '[clip-path:inset(100%_0%_0%_0%)]' : '')
+            }
+          >
             <img
               src={project.cover}
               alt={project.title[lang]}
@@ -151,7 +167,7 @@ export default function ProjectDetailPage({ lang }) {
 
         {/* Narrative: Problem / Solution / Result */}
         {narrative && (
-          <div className="detail-reveal col-span-12 grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-3 lg:col-start-3 lg:col-span-8">
+          <div className={`detail-reveal ${hideBeforeAnim}col-span-12 grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-3 lg:col-start-3 lg:col-span-8`}>
             <div>
               <h2 className="text-meta-mono mb-2 text-[10px] text-[var(--ink-faint)]">
                 01 / Problem
@@ -180,7 +196,7 @@ export default function ProjectDetailPage({ lang }) {
         )}
 
         {/* Next Project */}
-        <div className="detail-reveal col-span-12 flex items-center justify-between border-t border-[var(--line)] pt-10 lg:col-start-3 lg:col-span-8">
+        <div className={`detail-reveal ${hideBeforeAnim}col-span-12 flex items-center justify-between border-t border-[var(--line)] pt-10 lg:col-start-3 lg:col-span-8`}>
           <span className="text-meta-mono text-[10px] text-[var(--ink-faint)]">
             {copy.nextProject}
           </span>

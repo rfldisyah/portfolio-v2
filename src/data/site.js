@@ -1,4 +1,5 @@
-import profileImg from '../assets/profile.jpeg';
+import profileImg from '../assets/profile-new.jpg';
+import profileCutout from '../assets/profile-cutout.png';
 import cvEn from '../assets/CV_Refaldi_Julidinsyah_EN.pdf';
 import cvId from '../assets/CV_Refaldi_Julidinsyah_ID.pdf';
 
@@ -6,6 +7,7 @@ export const siteConfig = {
   wordmark: 'refaldi',
   availableToWork: true,
   avatar: profileImg,
+  avatarCutout: profileCutout,
   socials: {
     github: 'https://github.com/rfldisyah',
     linkedin: 'https://linkedin.com/in/refaldijulidinsyah',
@@ -21,11 +23,12 @@ export const siteConfig = {
       nav: [
         { id: 'home', label: 'Home' },
         { id: 'about', label: 'About' },
-        { id: 'experience', label: 'Experience' },
         { id: 'work', label: 'Projects' },
+        { id: 'experience', label: 'Experience' },
         { id: 'contact', label: 'Contact' },
       ],
       hero: {
+        editorialTagline: 'CODE THAT MOVES WITH YOU.',
         summary:
           'Building high-performance, clean-architected web applications — turning ideas into elegant digital products.',
         downloadCv: 'Download CV',
@@ -45,7 +48,7 @@ export const siteConfig = {
       work: {
         word: 'work',
         viewLabel: 'view',
-        backToWork: 'Back to Work',
+        backToWork: 'Back to Home',
         nextProject: 'Next Project',
         liveDemo: 'Live Demo',
         repository: 'Repository',
@@ -69,6 +72,9 @@ export const siteConfig = {
         },
       },
       outro: {
+        line1: 'you scrolled all the way here? respect.',
+        line2: "contact's just above, don't be shy. i'm shy too.",
+        toContact: 'to contact ↑',
         backToTop: 'Back to top',
         rights: 'Refaldi Julidinsyah',
       },
@@ -81,11 +87,12 @@ export const siteConfig = {
       nav: [
         { id: 'home', label: 'Beranda' },
         { id: 'about', label: 'Tentang' },
-        { id: 'experience', label: 'Pengalaman' },
         { id: 'work', label: 'Proyek' },
+        { id: 'experience', label: 'Pengalaman' },
         { id: 'contact', label: 'Kontak' },
       ],
       hero: {
+        editorialTagline: 'KODE YANG BERGERAK BERSAMAMU.',
         summary:
           'Membangun aplikasi web berarsitektur bersih dan berperforma tinggi — mengubah ide menjadi produk digital yang elegan.',
         downloadCv: 'Unduh CV',
@@ -105,7 +112,7 @@ export const siteConfig = {
       work: {
         word: 'karya',
         viewLabel: 'lihat',
-        backToWork: 'Kembali ke Karya',
+        backToWork: 'Kembali ke Beranda',
         nextProject: 'Proyek Berikutnya',
         liveDemo: 'Demo Langsung',
         repository: 'Repositori',
@@ -129,6 +136,9 @@ export const siteConfig = {
         },
       },
       outro: {
+        line1: 'kamu scroll sampai sini? respect.',
+        line2: 'kontaknya di atas, jangan malu-malu. saya juga malu-malu kok.',
+        toContact: 'ke kontak ↑',
         backToTop: 'Kembali ke atas',
         rights: 'Refaldi Julidinsyah',
       },

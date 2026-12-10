@@ -45,9 +45,12 @@ export default function TopNav({
     }
   };
 
+  const navActiveId =
+    activeId === 'stack' ? 'about' : activeId === 'outro' ? 'contact' : activeId;
+
   return (
     <>
-      <header className="fixed left-0 right-0 top-0 z-40 px-[var(--grid-gutter)] py-5">
+      <header className="fixed left-0 right-0 top-0 z-40 bg-[var(--bg)]/80 px-[var(--grid-gutter)] py-5 backdrop-blur-md">
         <div className="grid grid-cols-12 items-center">
           {/* Left column (mobile mark / desktop spacer) */}
           <div className="col-span-6 flex items-center gap-3 md:col-span-2">
@@ -69,7 +72,7 @@ export default function TopNav({
             className="hidden md:col-span-6 md:flex md:items-center md:gap-7"
           >
             {copy.nav.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive = navActiveId === item.id;
               return (
                 <a
                   key={item.id}

@@ -88,9 +88,10 @@
   font-family: var(--font-display);
   font-weight: 800;
   text-transform: lowercase;
-  letter-spacing: -0.065em;
-  line-height: 0.8;
-  font-size: clamp(6rem, 24vw, 26rem);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  padding-bottom: 0.14em;
+  font-size: clamp(3.8rem, 17vw, 20rem);
   user-select: none;
 }
 
@@ -98,9 +99,21 @@
   font-family: var(--font-display);
   font-weight: 800;
   text-transform: lowercase;
-  letter-spacing: -0.065em;
-  line-height: 0.8;
-  font-size: clamp(5rem, 20vw, 22rem);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  padding-bottom: 0.14em;
+  font-size: clamp(3.2rem, 15vw, 17rem);
+  user-select: none;
+}
+
+.hero-gazu-type {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+  font-size: clamp(4.75rem, 21.5vw, 24rem);
+  color: var(--ink);
   user-select: none;
 }
 

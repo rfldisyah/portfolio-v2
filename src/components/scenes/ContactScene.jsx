@@ -293,7 +293,7 @@ export default function ContactScene({ lang }) {
       </div>
 
       {/* Giant Display Word */}
-      <div className="relative z-10 my-10 overflow-hidden">
+      <div className="relative z-10 my-10 overflow-hidden pb-3">
         <div
           aria-hidden="true"
           className="contact-word display-lg flex whitespace-nowrap text-[var(--ink)]"

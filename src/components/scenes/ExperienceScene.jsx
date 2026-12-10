@@ -63,11 +63,11 @@ export default function ExperienceScene({ lang }) {
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-[var(--grid-gutter)] py-24"
     >
       {/* Giant Display Word */}
-      <div className="relative z-10 mb-14">
+      <div className="relative z-10 mb-14 overflow-hidden pb-2">
         <div
           aria-hidden="true"
           className="exp-word display-lg text-[var(--ink)] md:whitespace-nowrap"
-          style={{ fontSize: 'clamp(3.6rem, 15vw, 17rem)' }}
+          style={{ fontSize: 'clamp(2.8rem, 12.5vw, 14rem)' }}
         >
           {word}
         </div>

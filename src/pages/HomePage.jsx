@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { memo, useEffect, useLayoutEffect } from 'react';
 import HeroScene from '../components/scenes/HeroScene';
 import AboutScene from '../components/scenes/AboutScene';
 import StackScene from '../components/scenes/StackScene';
@@ -17,7 +17,20 @@ const SECTION_LABELS = {
   outro: '07 / OUTRO',
 };
 
-export default function HomePage({ lang, lenisRef, onActiveSectionChange, introDone = true }) {
+function HomePage({ lang, lenisRef, onActiveSectionChange, introDone = true }) {
+  useLayoutEffect(() => {
+    const lenis = lenisRef?.current;
+    if (lenis) {
+      lenis.stop();
+      window.scrollTo(0, 0);
+      lenis.resize();
+      lenis.scrollTo(0, { immediate: true, force: true });
+      lenis.start();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [lenisRef]);
+
   useEffect(() => {
     const sections = document.querySelectorAll('[data-scene]');
     if (!sections.length) return;
@@ -52,3 +65,5 @@ export default function HomePage({ lang, lenisRef, onActiveSectionChange, introD
     </main>
   );
 }
+
+export default memo(HomePage);
