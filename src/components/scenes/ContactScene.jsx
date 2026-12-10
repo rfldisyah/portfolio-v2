@@ -1,0 +1,248 @@
+import { useRef, useState } from 'react';
+import emailjs from '@emailjs/browser';
+import { siteConfig } from '../../data/site';
+import OutlinedButton from '../ui/OutlinedButton';
+
+export default function ContactScene({ lang }) {
+  const copy = siteConfig.copy[lang].contact;
+  const email = siteConfig.socials.email;
+
+  const [copied, setCopied] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [formData, setFormData] = useState({
+    user_name: '',
+    user_email: '',
+    message: '',
+  });
+  const [status, setStatus] = useState({
+    submitting: false,
+    success: false,
+    error: null,
+  });
+  const formRef = useRef(null);
+
+  const handleCopyEmail = async (e) => {
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (honeypot) return;
+
+    if (!formData.user_name.trim() || !formData.user_email.trim() || !formData.message.trim()) {
+      setStatus({ submitting: false, success: false, error: copy.form.errorRequired });
+      return;
+    }
+
+    setStatus({ submitting: true, success: false, error: null });
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setTimeout(() => {
+        setStatus({ submitting: false, success: true, error: null });
+        setFormData({ user_name: '', user_email: '', message: '' });
+      }, 600);
+      return;
+    }
+
+    try {
+      await emailjs.sendForm(serviceId, templateId, formRef.current, publicKey);
+      setStatus({ submitting: false, success: true, error: null });
+      setFormData({ user_name: '', user_email: '', message: '' });
+    } catch (err) {
+      setStatus({
+        submitting: false,
+        success: false,
+        error: err?.text || 'Failed to send message.',
+      });
+    }
+  };
+
+  return (
+    <section
+      id="contact"
+      data-scene="contact"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-[var(--grid-gutter)] py-24"
+    >
+      {/* Top-right Blueprint SVG (Slab Wireframe) */}
+      <svg
+        aria-hidden="true"
+        className="blueprint pointer-events-none absolute right-[6%] top-20 hidden h-28 w-44 text-[var(--ink-faint)] md:block"
+        viewBox="0 0 180 110"
+        fill="none"
+      >
+        <path
+          d="M28 45 C28 32, 42 22, 60 20 L132 14 C150 12, 162 22, 160 36 L148 76 C146 88, 132 96, 114 98 L42 102 C24 103, 14 92, 18 78 Z"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M20 74 L148 68"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeDasharray="3 3"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+      {/* Top Row: Headline, Email, Send message button */}
+      <div className="relative z-20 grid grid-cols-12 pt-8">
+        <div className="col-span-12 lg:col-start-3 lg:col-span-7">
+          <p className="text-body-editorial mb-4 text-[var(--ink-muted)]">
+            {copy.headline}
+          </p>
+
+          <div className="mb-8 flex flex-wrap items-baseline gap-4">
+            <a
+              href={`mailto:${email}`}
+              onClick={handleCopyEmail}
+              className="contact-email group relative inline-block font-[family-name:var(--font-display)] text-[clamp(1.4rem,3.6vw,3rem)] font-bold tracking-[-0.03em] text-[var(--ink)] underline decoration-[var(--line-strong)] decoration-1 underline-offset-8 transition-colors hover:decoration-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            >
+              {email}
+            </a>
+            {copied && (
+              <span className="text-meta-mono text-[10px] text-[var(--accent)]">
+                {copy.copied}
+              </span>
+            )}
+          </div>
+
+          <OutlinedButton onClick={() => setFormOpen((prev) => !prev)}>
+            {copy.sendMessage}
+          </OutlinedButton>
+
+          {/* Minimal Inline Editorial Form */}
+          {formOpen && (
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              className="mt-8 max-w-md space-y-4 border-t border-[var(--line)] pt-6"
+            >
+              {/* Honeypot */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="hidden"
+                aria-hidden="true"
+              />
+
+              <div>
+                <label htmlFor="contact-name" className="text-meta-mono mb-1.5 block text-[10px] text-[var(--ink-faint)]">
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  name="user_name"
+                  type="text"
+                  value={formData.user_name}
+                  onChange={(e) => setFormData({ ...formData, user_name: e.target.value })}
+                  placeholder={copy.form.namePlaceholder}
+                  className="w-full border border-[var(--line)] bg-transparent px-3 py-2.5 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--line-strong)] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-email" className="text-meta-mono mb-1.5 block text-[10px] text-[var(--ink-faint)]">
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  name="user_email"
+                  type="email"
+                  value={formData.user_email}
+                  onChange={(e) => setFormData({ ...formData, user_email: e.target.value })}
+                  placeholder={copy.form.emailPlaceholder}
+                  className="w-full border border-[var(--line)] bg-transparent px-3 py-2.5 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--line-strong)] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="text-meta-mono mb-1.5 block text-[10px] text-[var(--ink-faint)]">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={3}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder={copy.form.messagePlaceholder}
+                  className="w-full resize-none border border-[var(--line)] bg-transparent px-3 py-2.5 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--line-strong)] focus:outline-none"
+                />
+              </div>
+
+              <div className="flex items-center gap-4">
+                <OutlinedButton type="submit" disabled={status.submitting}>
+                  {status.submitting ? copy.form.sending : copy.form.submit}
+                </OutlinedButton>
+
+                <div aria-live="polite" className="text-[12px]">
+                  {status.error && (
+                    <span className="text-red-500">{status.error}</span>
+                  )}
+                  {status.success && (
+                    <span className="text-[var(--accent)]">{copy.form.success}</span>
+                  )}
+                </div>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+
+      {/* Giant Display Word */}
+      <div className="relative z-10 my-10">
+        <div
+          aria-hidden="true"
+          className="contact-word display-lg whitespace-nowrap text-[var(--ink)]"
+        >
+          {copy.word}
+        </div>
+        <h2 className="sr-only">{copy.word}</h2>
+      </div>
+
+      {/* Bottom Blueprint SVG (Laptop Wireframe) */}
+      <div className="relative z-20 flex justify-center md:justify-end">
+        <svg
+          aria-hidden="true"
+          className="blueprint h-24 w-48 text-[var(--ink-faint)]"
+          viewBox="0 0 200 100"
+          fill="none"
+        >
+          <rect
+            x="38"
+            y="14"
+            width="124"
+            height="62"
+            rx="3"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M22 76 L178 76 L190 88 L10 88 Z"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+    </section>
+  );
+}

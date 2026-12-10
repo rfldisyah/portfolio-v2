@@ -1,60 +1,73 @@
-import { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import Preloader from './components/Preloader';
-import './App.css';
+import { useCallback, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import GridLines from './components/layout/GridLines';
+import TopNav from './components/layout/TopNav';
+import LeftRail from './components/layout/LeftRail';
+import ScrollProgress from './components/layout/ScrollProgress';
+import HomePage from './pages/HomePage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import NotFoundPage from './pages/NotFoundPage';
+import { useTheme } from './hooks/useTheme';
+import { useLang } from './hooks/useLang';
+import { useLenis } from './hooks/useLenis';
 
-function App() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [lang, setLang] = useState('en');
+function AppShell() {
+  const { isDark, toggleTheme } = useTheme();
+  const { lang, toggleLang } = useLang();
+  const lenisRef = useLenis(true);
 
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [darkMode]);
+  const [activeId, setActiveId] = useState('home');
+  const [activeLabel, setActiveLabel] = useState('01 / HOME');
 
-  // #7 — simple toggle, no delay, no overlay animation
-  const toggleDarkMode = () => setDarkMode((prev) => !prev);
+  const handleActiveSectionChange = useCallback((id, label) => {
+    setActiveId(id);
+    setActiveLabel(label);
+  }, []);
 
   return (
-    <>
-      <AnimatePresence mode="wait">
-        {isLoading && (
-          <Preloader key="preloader" onComplete={() => setIsLoading(false)} />
-        )}
-      </AnimatePresence>
+    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      {/* Skip to content link for keyboard accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-[var(--line-strong)] focus:bg-[var(--bg)] focus:px-3 focus:py-2 focus:text-[12px] focus:text-[var(--ink)]"
+      >
+        Skip to content
+      </a>
 
-      {!isLoading && (
-        // #7 — transition-colors duration-300 handles smooth theme switch via CSS
-        <div className={`min-h-screen transition-colors duration-300 relative ${
-          darkMode
-            ? 'bg-[#0d1b2a] text-slate-300 bg-grid-pattern-dark'
-            : 'bg-white text-slate-700 bg-grid-pattern'
-        }`}>
-          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} lang={lang} setLang={setLang} />
-          <main className="relative z-10">
-            <Hero darkMode={darkMode} lang={lang} key={lang} />
-            {/* About sudah mencakup Education di dalamnya */}
-            <About darkMode={darkMode} lang={lang} />
-            <Experience darkMode={darkMode} lang={lang} />
-            <Projects darkMode={darkMode} lang={lang} />
-            <Contact darkMode={darkMode} lang={lang} />
-          </main>
-          <Footer darkMode={darkMode} lang={lang} />
-        </div>
-      )}
-    </>
+      <GridLines />
+      <TopNav
+        lang={lang}
+        onToggleLang={toggleLang}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
+        activeId={activeId}
+        lenisRef={lenisRef}
+      />
+      <LeftRail activeSection={activeLabel} />
+      <ScrollProgress />
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              lang={lang}
+              lenisRef={lenisRef}
+              onActiveSectionChange={handleActiveSectionChange}
+            />
+          }
+        />
+        <Route path="/projects/:slug" element={<ProjectDetailPage lang={lang} />} />
+        <Route path="*" element={<NotFoundPage lang={lang} />} />
+      </Routes>
+    </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
+  );
+}
