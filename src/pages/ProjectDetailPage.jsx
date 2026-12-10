@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
+import { gsap, MOTION_TOKENS } from '../lib/gsap';
 import { projects } from '../data/projects';
 import { siteConfig } from '../data/site';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import OutlinedButton from '../components/ui/OutlinedButton';
 import TextLink from '../components/ui/TextLink';
 
@@ -10,10 +12,45 @@ export default function ProjectDetailPage({ lang }) {
   const copy = siteConfig.copy[lang].work;
   const idx = projects.findIndex((p) => p.slug === slug);
   const project = idx >= 0 ? projects[idx] : null;
+  const mainRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
+
+  useEffect(() => {
+    if (reducedMotion || !project) return;
+    const el = mainRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.detail-reveal',
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: MOTION_TOKENS.easeOutExpo,
+        }
+      );
+
+      gsap.fromTo(
+        '.detail-cover',
+        { clipPath: 'inset(100% 0% 0% 0%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 1.0,
+          delay: 0.15,
+          ease: MOTION_TOKENS.easeOutExpo,
+        }
+      );
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, [slug, reducedMotion, project]);
 
   if (!project) {
     return (
@@ -31,19 +68,20 @@ export default function ProjectDetailPage({ lang }) {
 
   return (
     <main
+      ref={mainRef}
       id="main-content"
       className="relative z-10 min-h-[100svh] px-[var(--grid-gutter)] pb-24 pt-28"
     >
       <div className="grid grid-cols-12 gap-y-12">
         {/* Back link */}
-        <div className="col-span-12 lg:col-start-3 lg:col-span-8">
+        <div className="detail-reveal col-span-12 lg:col-start-3 lg:col-span-8">
           <TextLink to="/" className="text-meta-mono text-[11px]">
             ← {copy.backToWork}
           </TextLink>
         </div>
 
         {/* Giant title */}
-        <div className="col-span-12">
+        <div className="detail-reveal col-span-12">
           <h1
             className="font-[family-name:var(--font-display)] font-extrabold lowercase leading-[0.86] tracking-[-0.055em] text-[var(--ink)]"
             style={{ fontSize: 'clamp(3rem, 11vw, 10rem)' }}
@@ -53,7 +91,7 @@ export default function ProjectDetailPage({ lang }) {
         </div>
 
         {/* Meta strip */}
-        <div className="col-span-12 grid grid-cols-2 gap-6 border-y border-[var(--line)] py-6 md:grid-cols-4 lg:col-start-3 lg:col-span-8">
+        <div className="detail-reveal col-span-12 grid grid-cols-2 gap-6 border-y border-[var(--line)] py-6 md:grid-cols-4 lg:col-start-3 lg:col-span-8">
           <div>
             <span className="text-meta-mono block text-[10px] text-[var(--ink-faint)]">
               Year
@@ -81,7 +119,7 @@ export default function ProjectDetailPage({ lang }) {
         </div>
 
         {/* Summary & External Links */}
-        <div className="col-span-12 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:col-start-3 lg:col-span-8">
+        <div className="detail-reveal col-span-12 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:col-start-3 lg:col-span-8">
           <p className="text-body-editorial max-w-[46ch] text-[var(--ink-muted)]">
             {project.summary[lang]}
           </p>
@@ -102,7 +140,7 @@ export default function ProjectDetailPage({ lang }) {
 
         {/* Cover Image */}
         <div className="col-span-12 lg:col-start-3 lg:col-span-8">
-          <div className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--bg-elevated)]">
+          <div className="detail-cover overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--bg-elevated)]">
             <img
               src={project.cover}
               alt={project.title[lang]}
@@ -113,7 +151,7 @@ export default function ProjectDetailPage({ lang }) {
 
         {/* Narrative: Problem / Solution / Result */}
         {narrative && (
-          <div className="col-span-12 grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-3 lg:col-start-3 lg:col-span-8">
+          <div className="detail-reveal col-span-12 grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-3 lg:col-start-3 lg:col-span-8">
             <div>
               <h2 className="text-meta-mono mb-2 text-[10px] text-[var(--ink-faint)]">
                 01 / Problem
@@ -142,7 +180,7 @@ export default function ProjectDetailPage({ lang }) {
         )}
 
         {/* Next Project */}
-        <div className="col-span-12 flex items-center justify-between border-t border-[var(--line)] pt-10 lg:col-start-3 lg:col-span-8">
+        <div className="detail-reveal col-span-12 flex items-center justify-between border-t border-[var(--line)] pt-10 lg:col-start-3 lg:col-span-8">
           <span className="text-meta-mono text-[10px] text-[var(--ink-faint)]">
             {copy.nextProject}
           </span>

@@ -1,11 +1,16 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { gsap, MOTION_TOKENS } from '../../lib/gsap';
 import { siteConfig } from '../../data/site';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import OutlinedButton from '../ui/OutlinedButton';
 
 export default function ContactScene({ lang }) {
   const copy = siteConfig.copy[lang].contact;
   const email = siteConfig.socials.email;
+  const sectionRef = useRef(null);
+  const emailRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
   const [copied, setCopied] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
@@ -21,6 +26,87 @@ export default function ContactScene({ lang }) {
     error: null,
   });
   const formRef = useRef(null);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      // Blueprint SVG stroke draw
+      const paths = section.querySelectorAll('.blueprint path, .blueprint rect');
+      paths.forEach((p) => {
+        if (typeof p.getTotalLength !== 'function') return;
+        const len = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(p, {
+          strokeDashoffset: 0,
+          duration: MOTION_TOKENS.durScene,
+          ease: MOTION_TOKENS.easeBlueprint,
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 72%',
+          },
+        });
+      });
+
+      // Giant word letters rise
+      const letters = section.querySelectorAll('.contact-letter');
+      gsap.fromTo(
+        letters,
+        { yPercent: 100, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.05,
+          ease: MOTION_TOKENS.easeOutExpo,
+          scrollTrigger: {
+            trigger: '.contact-word',
+            start: 'top 88%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    // Magnetic hover on email link (desktop fine pointer only)
+    const emailEl = emailRef.current;
+    const isFine = window.matchMedia?.('(pointer: fine)').matches;
+    let onMove = null;
+    let onLeave = null;
+
+    if (emailEl && isFine) {
+      const xTo = gsap.quickTo(emailEl, 'x', { duration: 0.4, ease: 'power3.out' });
+      const yTo = gsap.quickTo(emailEl, 'y', { duration: 0.4, ease: 'power3.out' });
+
+      onMove = (e) => {
+        const rect = emailEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const maxPull = 14;
+        xTo(Math.max(-maxPull, Math.min(maxPull, dx * 0.12)));
+        yTo(Math.max(-maxPull, Math.min(maxPull, dy * 0.25)));
+      };
+
+      onLeave = () => {
+        xTo(0);
+        yTo(0);
+      };
+
+      emailEl.addEventListener('mousemove', onMove);
+      emailEl.addEventListener('mouseleave', onLeave);
+    }
+
+    return () => {
+      ctx.revert();
+      if (emailEl && onMove && onLeave) {
+        emailEl.removeEventListener('mousemove', onMove);
+        emailEl.removeEventListener('mouseleave', onLeave);
+      }
+    };
+  }, [reducedMotion, lang]);
 
   const handleCopyEmail = async (e) => {
     e.preventDefault();
@@ -71,6 +157,7 @@ export default function ContactScene({ lang }) {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       data-scene="contact"
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-[var(--grid-gutter)] py-24"
@@ -92,7 +179,6 @@ export default function ContactScene({ lang }) {
           d="M20 74 L148 68"
           stroke="currentColor"
           strokeWidth="1.25"
-          strokeDasharray="3 3"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
@@ -106,6 +192,7 @@ export default function ContactScene({ lang }) {
 
           <div className="mb-8 flex flex-wrap items-baseline gap-4">
             <a
+              ref={emailRef}
               href={`mailto:${email}`}
               onClick={handleCopyEmail}
               className="contact-email group relative inline-block font-[family-name:var(--font-display)] text-[clamp(1.4rem,3.6vw,3rem)] font-bold tracking-[-0.03em] text-[var(--ink)] underline decoration-[var(--line-strong)] decoration-1 underline-offset-8 transition-colors hover:decoration-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
@@ -130,7 +217,6 @@ export default function ContactScene({ lang }) {
               onSubmit={handleSubmit}
               className="mt-8 max-w-md space-y-4 border-t border-[var(--line)] pt-6"
             >
-              {/* Honeypot */}
               <input
                 type="text"
                 name="website"
@@ -207,12 +293,16 @@ export default function ContactScene({ lang }) {
       </div>
 
       {/* Giant Display Word */}
-      <div className="relative z-10 my-10">
+      <div className="relative z-10 my-10 overflow-hidden">
         <div
           aria-hidden="true"
-          className="contact-word display-lg whitespace-nowrap text-[var(--ink)]"
+          className="contact-word display-lg flex whitespace-nowrap text-[var(--ink)]"
         >
-          {copy.word}
+          {copy.word.split('').map((ch, i) => (
+            <span key={i} className="contact-letter inline-block">
+              {ch}
+            </span>
+          ))}
         </div>
         <h2 className="sr-only">{copy.word}</h2>
       </div>
