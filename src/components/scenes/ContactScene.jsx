@@ -19,8 +19,8 @@ export default function ContactScene({ lang }) {
   const [formOpen, setFormOpen] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [formData, setFormData] = useState({
-    user_name: '',
-    user_email: '',
+    name: '',
+    email: '',
     message: '',
   });
   const [status, setStatus] = useState({
@@ -29,6 +29,21 @@ export default function ContactScene({ lang }) {
     error: null,
   });
   const formRef = useRef(null);
+  const statusTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    };
+  }, []);
+
+  const scheduleStatusReset = () => {
+    if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    statusTimerRef.current = setTimeout(() => {
+      setStatus((prev) => ({ ...prev, success: false }));
+    }, 8000);
+  };
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -122,7 +137,7 @@ export default function ContactScene({ lang }) {
     e.preventDefault();
     if (honeypot) return;
 
-    if (!formData.user_name.trim() || !formData.user_email.trim() || !formData.message.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus({ submitting: false, success: false, error: copy.form.errorRequired });
       return;
     }
@@ -136,7 +151,8 @@ export default function ContactScene({ lang }) {
     if (!serviceId || !templateId || !publicKey) {
       setTimeout(() => {
         setStatus({ submitting: false, success: true, error: null });
-        setFormData({ user_name: '', user_email: '', message: '' });
+        setFormData({ name: '', email: '', message: '' });
+        scheduleStatusReset();
       }, 600);
       return;
     }
@@ -144,7 +160,8 @@ export default function ContactScene({ lang }) {
     try {
       await emailjs.sendForm(serviceId, templateId, formRef.current, publicKey);
       setStatus({ submitting: false, success: true, error: null });
-      setFormData({ user_name: '', user_email: '', message: '' });
+      setFormData({ name: '', email: '', message: '' });
+      scheduleStatusReset();
     } catch (err) {
       setStatus({
         submitting: false,
@@ -214,7 +231,7 @@ export default function ContactScene({ lang }) {
             <form
               ref={formRef}
               onSubmit={handleSubmit}
-              className="mt-8 max-w-md space-y-4 border-t border-[var(--line)] pt-6"
+              className="mt-8 max-w-lg space-y-4 border-t border-[var(--line)] pt-6"
             >
               <input
                 type="text"
@@ -227,16 +244,27 @@ export default function ContactScene({ lang }) {
                 aria-hidden="true"
               />
 
+              <input
+                type="hidden"
+                name="title"
+                value="Portfolio Contact"
+              />
+              <input
+                type="hidden"
+                name="time"
+                value={new Date().toLocaleString('id-ID')}
+              />
+
               <div>
                 <label htmlFor="contact-name" className="text-meta-mono mb-1.5 block text-[10px] text-[var(--ink-faint)]">
                   Name
                 </label>
                 <input
                   id="contact-name"
-                  name="user_name"
+                  name="name"
                   type="text"
-                  value={formData.user_name}
-                  onChange={(e) => setFormData({ ...formData, user_name: e.target.value })}
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder={copy.form.namePlaceholder}
                   className="w-full border border-[var(--line)] bg-transparent px-3 py-2.5 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--line-strong)] focus:outline-none"
                 />
@@ -248,10 +276,10 @@ export default function ContactScene({ lang }) {
                 </label>
                 <input
                   id="contact-email"
-                  name="user_email"
+                  name="email"
                   type="email"
-                  value={formData.user_email}
-                  onChange={(e) => setFormData({ ...formData, user_email: e.target.value })}
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder={copy.form.emailPlaceholder}
                   className="w-full border border-[var(--line)] bg-transparent px-3 py-2.5 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--line-strong)] focus:outline-none"
                 />
@@ -272,8 +300,12 @@ export default function ContactScene({ lang }) {
                 />
               </div>
 
-              <div className="flex items-center gap-4">
-                <OutlinedButton type="submit" disabled={status.submitting}>
+              <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+                <OutlinedButton
+                  type="submit"
+                  disabled={status.submitting}
+                  className="shrink-0"
+                >
                   {status.submitting ? copy.form.sending : copy.form.submit}
                 </OutlinedButton>
 
@@ -282,7 +314,10 @@ export default function ContactScene({ lang }) {
                     <span className="text-red-500">{status.error}</span>
                   )}
                   {status.success && (
-                    <span className="text-[var(--accent)]">{copy.form.success}</span>
+                    <div className="text-meta-mono space-y-0.5 text-[10px] lowercase leading-[1.55]">
+                      <p className="text-[var(--accent)]">{copy.form.successLine1}</p>
+                      <p className="text-[var(--ink-muted)]">{copy.form.successLine2}</p>
+                    </div>
                   )}
                 </div>
               </div>

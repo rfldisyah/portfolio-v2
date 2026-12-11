@@ -12,7 +12,7 @@ export const siteConfig = {
     github: 'https://github.com/rfldisyah',
     linkedin: 'https://linkedin.com/in/refaldijulidinsyah',
     instagram: 'https://instagram.com/rfldisyh_',
-    email: 'syahrefaldi@email.com',
+    email: 'syahrefaldi@gmail.com',
   },
   copy: {
     en: {
@@ -71,7 +71,8 @@ export const siteConfig = {
           messagePlaceholder: 'Tell me about your project or opportunity...',
           submit: 'Send',
           sending: 'Sending...',
-          success: 'Message sent. I will get back to you soon.',
+          successLine1: 'your message arrived safely.',
+          successLine2: 'repal will read it. refaldi will reply.',
           errorRequired: 'Please fill in all fields.',
         },
       },
@@ -140,7 +141,8 @@ export const siteConfig = {
           messagePlaceholder: 'Ceritakan proyek atau peluang kerja sama...',
           submit: 'Kirim',
           sending: 'Mengirim...',
-          success: 'Pesan terkirim. Saya akan segera membalas.',
+          successLine1: 'pesanmu telah tiba dengan selamat.',
+          successLine2: 'repal akan membacanya. refaldi akan membalasnya.',
           errorRequired: 'Mohon isi semua bidang formulir.',
         },
       },
