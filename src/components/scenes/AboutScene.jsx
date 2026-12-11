@@ -194,7 +194,7 @@ export default function AboutScene({ lang }) {
               mobileShow ? 'flex' : 'hidden md:flex'
             }`}
           >
-            <div className="about-tile-float flex items-center gap-2 rounded-[6px] border border-[var(--line)] bg-[var(--bg-elevated)]/90 px-2.5 py-1.5 shadow-[0_12px_30px_-15px_rgba(0,0,0,0.18)] backdrop-blur-xs md:gap-2.5 md:px-3.5 md:py-2.5">
+            <div className="about-tile-float flex items-center gap-2 rounded-[6px] border border-[var(--line)] bg-[var(--bg-elevated)]/95 px-2.5 py-1.5 shadow-[0_12px_30px_-15px_rgba(0,0,0,0.18)] md:gap-2.5 md:bg-[var(--bg-elevated)]/90 md:px-3.5 md:py-2.5 md:backdrop-blur-xs">
               <Icon className="h-4 w-4 text-[var(--ink)]" />
               <span className="text-meta-mono text-[10px] text-[var(--ink-muted)]">
                 {label}

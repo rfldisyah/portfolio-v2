@@ -12,7 +12,11 @@ export function useLenis(enabled = true) {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!enabled || reducedMotion) {
+    const isCoarsePointer =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(pointer: coarse)').matches;
+
+    if (!enabled || reducedMotion || isCoarsePointer) {
       lenisRef.current = null;
       return;
     }

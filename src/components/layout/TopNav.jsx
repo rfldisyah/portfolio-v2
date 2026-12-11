@@ -50,7 +50,7 @@ export default function TopNav({
 
   return (
     <>
-      <header className="fixed left-0 right-0 top-0 z-40 bg-[var(--bg)]/80 px-[var(--grid-gutter)] py-5 backdrop-blur-md">
+      <header className="fixed left-0 right-0 top-0 z-40 bg-[var(--bg)]/95 px-[var(--grid-gutter)] py-5 md:bg-[var(--bg)]/80 md:backdrop-blur-md">
         <div className="grid grid-cols-12 items-center">
           {/* Left column (mobile mark / desktop spacer) */}
           <div className="col-span-6 flex items-center gap-3 md:col-span-2">

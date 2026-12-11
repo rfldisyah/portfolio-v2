@@ -1,5 +1,5 @@
-import mockupSipangan from '../assets/mockup/mockup-sipangan.png';
-import mockupVibesense from '../assets/mockup/mockup-vibesense.png';
+import mockupSipangan from '../assets/mockup/mockup-sipangan.webp';
+import mockupVibesense from '../assets/mockup/mockup-vibesense.webp';
 
 export const projects = [
   {

@@ -1,5 +1,5 @@
-import profileImg from '../assets/profile-new.jpg';
-import profileCutout from '../assets/profile-cutout.png';
+import profileImg from '../assets/profile-new.webp';
+import profileCutout from '../assets/profile-cutout.webp';
 import cvEn from '../assets/CV_Refaldi_Julidinsyah_EN.pdf';
 import cvId from '../assets/CV_Refaldi_Julidinsyah_ID.pdf';
 
