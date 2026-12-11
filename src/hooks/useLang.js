@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { ScrollTrigger } from '../lib/gsap';
 
 function getInitialLang() {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined') return 'id';
   const saved = localStorage.getItem('lang');
   if (saved === 'id' || saved === 'en') return saved;
-  return 'en';
+  return 'id';
 }
 
 /**
