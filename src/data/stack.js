@@ -36,25 +36,32 @@ export const stackGroups = [
   },
 ];
 
-export const explodedLayers = [
-  {
-    id: 'ui',
-    label: { en: '01 / UI & Spatial Map', id: '01 / UI & Peta Spasial' },
-    detail: 'React + Tailwind + React Leaflet',
-  },
-  {
-    id: 'components',
-    label: { en: '02 / Motion & State', id: '02 / Motion & State' },
-    detail: 'Modular Components + Client State',
-  },
-  {
-    id: 'api',
-    label: { en: '03 / API & AI Predict', id: '03 / API & Prediksi AI' },
-    detail: 'REST Services + Commodity Forecast',
-  },
-  {
-    id: 'database',
-    label: { en: '04 / Data Layer', id: '04 / Lapisan Data' },
-    detail: 'MySQL + Supply Chain Records',
-  },
+export const constellationNodes = [
+  { id: 'react', label: 'React', x: 24, y: 24 },
+  { id: 'ts', label: 'TypeScript', x: 52, y: 16 },
+  { id: 'tailwind', label: 'Tailwind', x: 16, y: 54 },
+  { id: 'figma', label: 'Figma', x: 42, y: 46 },
+  { id: 'node', label: 'Node.js', x: 74, y: 34 },
+  { id: 'laravel', label: 'Laravel', x: 54, y: 74 },
+  { id: 'mysql', label: 'MySQL', x: 82, y: 64 },
+  { id: 'postgres', label: 'PostgreSQL', x: 76, y: 86 },
+  { id: 'docker', label: 'Docker', x: 28, y: 82 },
+  { id: 'git', label: 'Git', x: 88, y: 18 },
+];
+
+export const constellationEdges = [
+  ['react', 'ts'],
+  ['react', 'tailwind'],
+  ['react', 'figma'],
+  ['react', 'node'],
+  ['ts', 'node'],
+  ['node', 'mysql'],
+  ['node', 'postgres'],
+  ['node', 'docker'],
+  ['laravel', 'mysql'],
+  ['laravel', 'tailwind'],
+  ['laravel', 'docker'],
+  ['git', 'node'],
+  ['git', 'ts'],
+  ['figma', 'tailwind'],
 ];
