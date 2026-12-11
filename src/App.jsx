@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import GridLines from './components/layout/GridLines';
 import TopNav from './components/layout/TopNav';
@@ -19,6 +19,22 @@ function AppShell() {
   const { isDark, toggleTheme } = useTheme();
   const { lang, toggleLang } = useLang();
   const lenisRef = useLenis(true);
+
+  useEffect(() => {
+    const defaultTitle = 'Refaldi Julidinsyah — Fullstack Developer';
+    const awayTitle =
+      lang === 'id' ? 'eh, jangan pergi :(' : "hey, don't leave :(";
+
+    const onVisibilityChange = () => {
+      document.title = document.hidden ? awayTitle : defaultTitle;
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      document.title = defaultTitle;
+    };
+  }, [lang]);
 
   const location = useLocation();
   const [introDone, setIntroDone] = useState(

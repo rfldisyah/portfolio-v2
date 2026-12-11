@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, MOTION_TOKENS } from '../../lib/gsap';
 import { siteConfig } from '../../data/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -6,10 +6,16 @@ import OutlinedButton from '../ui/OutlinedButton';
 import TextLink from '../ui/TextLink';
 import MonoTag from '../ui/MonoTag';
 
+const STATUS_CYCLE = {
+  id: ['Siap bekerja', 'Tapi ngopi dulu', 'Serius, kirim email aja'],
+  en: ['Available to work', 'Coffee first though', 'Seriously, just email me'],
+};
+
 export default function HeroScene({ lang, lenisRef, introDone = true }) {
   const copy = siteConfig.copy[lang];
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const [statusIdx, setStatusIdx] = useState(0);
 
   const handleScrollToWork = (e) => {
     e.preventDefault();
@@ -174,7 +180,11 @@ export default function HeroScene({ lang, lenisRef, introDone = true }) {
 
         {siteConfig.availableToWork && (
           <div className={`hero-status ${hiddenUntilReady}col-span-12 flex md:col-span-6 md:justify-end`}>
-            <MonoTag label={copy.statusAvailable} />
+            <MonoTag
+              label={STATUS_CYCLE[lang][statusIdx % STATUS_CYCLE[lang].length]}
+              onClick={() => setStatusIdx((prev) => prev + 1)}
+              title={lang === 'id' ? 'Klik untuk ganti status' : 'Click to cycle status'}
+            />
           </div>
         )}
       </div>
