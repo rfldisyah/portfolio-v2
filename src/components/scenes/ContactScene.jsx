@@ -13,7 +13,9 @@ export default function ContactScene({ lang }) {
   const emailRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
-  const [copied, setCopied] = useState(false);
+  const [copiedCount, setCopiedCount] = useState(0);
+  const [showCopied, setShowCopied] = useState(false);
+  const copyTimerRef = useRef(null);
   const [formOpen, setFormOpen] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [formData, setFormData] = useState({
@@ -95,12 +97,26 @@ export default function ContactScene({ lang }) {
     e.preventDefault();
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${email}`;
+      return;
     }
+    setCopiedCount((prev) => prev + 1);
+    setShowCopied(true);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setShowCopied(false), 2200);
   };
+
+  const copiedMessage =
+    copiedCount <= 1
+      ? copy.copied
+      : copiedCount === 2
+      ? lang === 'id'
+        ? 'iya, udah kesalin kok'
+        : "yes, it's already copied"
+      : lang === 'id'
+      ? 'tinggal Ctrl+V ya :)'
+      : 'just hit Ctrl+V :)';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -182,9 +198,9 @@ export default function ContactScene({ lang }) {
             >
               {email}
             </a>
-            {copied && (
-              <span className="text-meta-mono text-[10px] text-[var(--accent)]">
-                {copy.copied}
+            {showCopied && (
+              <span className="text-meta-mono text-[10px] lowercase text-[var(--accent)]">
+                {copiedMessage}
               </span>
             )}
           </div>

@@ -44,6 +44,33 @@ function AppShell() {
   );
   const [activeId, setActiveId] = useState('home');
   const [activeLabel, setActiveLabel] = useState('01 / HOME');
+  const [secretToast, setSecretToast] = useState(false);
+
+  // Secret keyboard Easter egg: typing "repal" outside inputs
+  useEffect(() => {
+    let buffer = '';
+    let hideTimer = null;
+
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) {
+        return;
+      }
+      if (e.key.length !== 1) return;
+      buffer = (buffer + e.key.toLowerCase()).slice(-5);
+      if (buffer === 'repal') {
+        setSecretToast(true);
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => setSecretToast(false), 3200);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+  }, []);
 
   const handleReplayIntro = useCallback(() => {
     if (lenisRef.current) {
@@ -88,6 +115,21 @@ function AppShell() {
       <ScrollProgress />
       <CustomCursor />
       <GrainOverlay />
+
+      {secretToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-[var(--grid-gutter)] z-50 flex items-center gap-2.5 border border-[var(--line-strong)] bg-[var(--bg)] px-3.5 py-2 text-meta-mono text-[11px] lowercase text-[var(--ink)] shadow-lg"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          <span>
+            {lang === 'id'
+              ? 'ketauan ya manggil repal. hai!'
+              : 'caught you typing repal. hi!'}
+          </span>
+        </div>
+      )}
 
       <Routes>
         <Route
