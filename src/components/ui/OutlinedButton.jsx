@@ -49,6 +49,7 @@ export default function OutlinedButton({
       <a
         href={href}
         download={download}
+        onClick={onClick}
         target={download ? undefined : '_blank'}
         rel={download ? undefined : 'noopener noreferrer'}
         className={baseClass}

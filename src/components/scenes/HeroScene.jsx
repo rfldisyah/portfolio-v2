@@ -16,6 +16,14 @@ export default function HeroScene({ lang, lenisRef, introDone = true }) {
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const [statusIdx, setStatusIdx] = useState(0);
+  const [cvDownloaded, setCvDownloaded] = useState(false);
+  const cvTimerRef = useRef(null);
+
+  const handleCvClick = () => {
+    setCvDownloaded(true);
+    if (cvTimerRef.current) clearTimeout(cvTimerRef.current);
+    cvTimerRef.current = setTimeout(() => setCvDownloaded(false), 2600);
+  };
 
   const handleScrollToWork = (e) => {
     e.preventDefault();
@@ -169,12 +177,18 @@ export default function HeroScene({ lang, lenisRef, introDone = true }) {
             <OutlinedButton
               href={copy.cvUrl}
               download={`CV_Refaldi_Julidinsyah_${lang.toUpperCase()}.pdf`}
+              onClick={handleCvClick}
             >
               {copy.hero.downloadCv}
             </OutlinedButton>
             <TextLink href="#work" onClick={handleScrollToWork}>
               {copy.hero.myProjects}
             </TextLink>
+            {cvDownloaded && (
+              <span className="text-meta-mono text-[10px] lowercase text-[var(--accent)]">
+                {lang === 'id' ? 'makasih udah unduh!' : 'thanks for downloading!'}
+              </span>
+            )}
           </div>
         </div>
 
