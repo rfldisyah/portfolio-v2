@@ -21,7 +21,7 @@ function AppShell() {
   const lenisRef = useLenis(true);
 
   useEffect(() => {
-    const defaultTitle = 'Refaldi Julidinsyah — Fullstack Developer';
+    const defaultTitle = 'Refaldi — Fullstack Developer';
     const awayTitle =
       lang === 'id' ? 'eh, jangan pergi :(' : "hey, don't leave :(";
 

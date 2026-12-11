@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://heyfal-dev.vercel.app/</loc>
+    <loc>https://refaldi-dev.vercel.app/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://heyfal-dev.vercel.app/projects/sipangan</loc>
+    <loc>https://refaldi-dev.vercel.app/projects/sipangan</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://heyfal-dev.vercel.app/projects/vibesense-ai</loc>
+    <loc>https://refaldi-dev.vercel.app/projects/vibesense-ai</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://heyfal-dev.vercel.app/projects/task-management</loc>
+    <loc>https://refaldi-dev.vercel.app/projects/task-management</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://heyfal-dev.vercel.app/projects/cafe-solter</loc>
+    <loc>https://refaldi-dev.vercel.app/projects/cafe-solter</loc>
     <priority>0.7</priority>
   </url>
 </urlset>
