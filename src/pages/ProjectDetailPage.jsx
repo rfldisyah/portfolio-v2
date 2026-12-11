@@ -65,8 +65,8 @@ export default function ProjectDetailPage({ lang, lenisRef }) {
     return (
       <main id="main-content" className="flex min-h-[100svh] flex-col items-center justify-center px-[var(--grid-gutter)]">
         <div className="display-xl text-[var(--ink)]">404</div>
-        <TextLink to="/" className="mt-8">
-          ← {copy.backToWork}
+        <TextLink to="/projects" className="mt-8">
+          ← {copy.backToAllProjects}
         </TextLink>
       </main>
     );
@@ -86,8 +86,8 @@ export default function ProjectDetailPage({ lang, lenisRef }) {
       <div className="grid grid-cols-12 gap-y-12">
         {/* Back link */}
         <div className={`detail-reveal ${hideBeforeAnim}col-span-12 lg:col-start-3 lg:col-span-8`}>
-          <TextLink to="/" className="text-meta-mono text-[11px]">
-            ← {copy.backToWork}
+          <TextLink to="/projects" className="text-meta-mono text-[11px]">
+            ← {copy.backToAllProjects}
           </TextLink>
         </div>
 

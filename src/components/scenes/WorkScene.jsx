@@ -4,18 +4,23 @@ import { gsap, MOTION_TOKENS } from '../../lib/gsap';
 import { projects } from '../../data/projects';
 import { siteConfig } from '../../data/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import OutlinedButton from '../ui/OutlinedButton';
 
 const CLIP_ORIGINS = [
-  'inset(100% 0% 0% 0%)', // from bottom
-  'inset(0% 0% 0% 100%)', // from right
-  'inset(0% 100% 0% 0%)', // from left
-  'inset(100% 0% 0% 0%)', // from bottom
+  'inset(100% 0% 0% 0%)',
+  'inset(0% 0% 0% 100%)',
+  'inset(0% 100% 0% 0%)',
+  'inset(100% 0% 0% 0%)',
 ];
 
 export default function WorkScene({ lang }) {
   const copy = siteConfig.copy[lang].work;
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
+
+  // Keep Home collage focused on at most 4 projects (featured first)
+  const featured = projects.filter((p) => p.featured);
+  const visibleProjects = (featured.length >= 4 ? featured : projects).slice(0, 4);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -99,9 +104,9 @@ export default function WorkScene({ lang }) {
         <h2 className="sr-only">{copy.word}</h2>
       </div>
 
-      {/* Asymmetric Collage Grid */}
+      {/* Asymmetric Collage Grid (max 4 featured projects) */}
       <div className="relative z-20 grid grid-cols-12 gap-x-6 gap-y-12">
-        {projects.map((project, idx) => {
+        {visibleProjects.map((project, idx) => {
           const layoutClasses = [
             'work-panel col-span-12 md:col-span-6 lg:col-start-3 lg:col-span-5',
             'work-panel col-span-12 md:col-span-6 lg:col-span-5 lg:mt-14',
@@ -136,6 +141,18 @@ export default function WorkScene({ lang }) {
             </article>
           );
         })}
+      </div>
+
+      {/* View All Projects CTA */}
+      <div className="relative z-20 mt-14 grid grid-cols-12">
+        <div className="col-span-12 flex items-center justify-between border-t border-[var(--line)] pt-8 lg:col-start-3 lg:col-span-8">
+          <span className="text-meta-mono text-[10px] text-[var(--ink-faint)]">
+            {String(visibleProjects.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+          </span>
+          <OutlinedButton to="/projects">
+            {copy.viewAll} ({projects.length})
+          </OutlinedButton>
+        </div>
       </div>
     </section>
   );

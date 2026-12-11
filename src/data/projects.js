@@ -10,6 +10,7 @@ export const projects = [
       id: 'SIPANGAN — Sistem Informasi Ketahanan Pangan',
     },
     shortTitle: 'SIPANGAN',
+    category: 'Web App',
     year: '2025',
     role: {
       en: 'Frontend Developer',
@@ -47,6 +48,7 @@ export const projects = [
       id: 'VibeSense AI — Diary Digital Berbasis Empati AI',
     },
     shortTitle: 'VibeSense AI',
+    category: 'Web App',
     year: '2025',
     role: {
       en: 'Frontend & UI/UX',
@@ -84,6 +86,7 @@ export const projects = [
       id: 'Aplikasi Manajemen Tugas',
     },
     shortTitle: 'Task Manager',
+    category: 'Web App',
     year: '2024',
     role: {
       en: 'Fullstack Developer',
@@ -121,6 +124,7 @@ export const projects = [
       id: 'Cafe Solter — Point of Sales & Landing Page',
     },
     shortTitle: 'Cafe Solter',
+    category: 'Web App',
     year: '2024',
     role: {
       en: 'Web Developer',

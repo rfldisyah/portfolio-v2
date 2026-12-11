@@ -8,6 +8,7 @@ import CustomCursor from './components/layout/CustomCursor';
 import GrainOverlay from './components/layout/GrainOverlay';
 import IntroScene from './components/scenes/IntroScene';
 import HomePage from './pages/HomePage';
+import ProjectsArchivePage from './pages/ProjectsArchivePage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { useTheme } from './hooks/useTheme';
@@ -42,6 +43,10 @@ function AppShell() {
     setActiveLabel(label);
   }, []);
 
+  const isProjectsRoute = location.pathname.startsWith('/projects');
+  const effectiveActiveId = isProjectsRoute ? 'work' : activeId;
+  const effectiveActiveLabel = isProjectsRoute ? '04 / WORK' : activeLabel;
+
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       {/* Skip to content link for keyboard accessibility */}
@@ -60,10 +65,10 @@ function AppShell() {
         onToggleLang={toggleLang}
         isDark={isDark}
         onToggleTheme={toggleTheme}
-        activeId={activeId}
+        activeId={effectiveActiveId}
         lenisRef={lenisRef}
       />
-      <LeftRail activeSection={activeLabel} />
+      <LeftRail activeSection={effectiveActiveLabel} />
       <ScrollProgress />
       <CustomCursor />
       <GrainOverlay />
@@ -81,6 +86,7 @@ function AppShell() {
             />
           }
         />
+        <Route path="/projects" element={<ProjectsArchivePage lang={lang} lenisRef={lenisRef} />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage lang={lang} lenisRef={lenisRef} />} />
         <Route path="*" element={<NotFoundPage lang={lang} />} />
       </Routes>
