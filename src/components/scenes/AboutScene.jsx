@@ -12,6 +12,7 @@ import {
 import { gsap, MOTION_TOKENS } from '../../lib/gsap';
 import { siteConfig } from '../../data/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import DisplayWord from '../ui/DisplayWord';
 
 const TECH_TILES = [
   {
@@ -115,22 +116,6 @@ export default function AboutScene({ lang }) {
     if (!section) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.about-word',
-        { yPercent: 40, opacity: 0.3 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 92%',
-            end: 'top 30%',
-            scrub: 1,
-          },
-        }
-      );
-
       gsap.fromTo(
         '.about-copy',
         { y: 32, opacity: 0 },
@@ -236,14 +221,9 @@ export default function AboutScene({ lang }) {
         </div>
       </div>
 
-      {/* Giant cropped wordmark at bottom */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none relative z-10 mt-8 select-none text-center"
-      >
-        <div className="about-word display-xl whitespace-nowrap text-[var(--ink)]">
-          {copy.word}
-        </div>
+      {/* Giant display wordmark at bottom */}
+      <div className="pointer-events-none relative z-10 mt-8 select-none">
+        <DisplayWord word={copy.word} className="display-xl" align="center" />
       </div>
     </section>
   );

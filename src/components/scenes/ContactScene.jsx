@@ -4,6 +4,7 @@ import { gsap, MOTION_TOKENS } from '../../lib/gsap';
 import { siteConfig } from '../../data/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import OutlinedButton from '../ui/OutlinedButton';
+import DisplayWord from '../ui/DisplayWord';
 
 export default function ContactScene({ lang }) {
   const copy = siteConfig.copy[lang].contact;
@@ -49,24 +50,6 @@ export default function ContactScene({ lang }) {
           },
         });
       });
-
-      // Giant word letters rise
-      const letters = section.querySelectorAll('.contact-letter');
-      gsap.fromTo(
-        letters,
-        { yPercent: 100, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.05,
-          ease: MOTION_TOKENS.easeOutExpo,
-          scrollTrigger: {
-            trigger: '.contact-word',
-            start: 'top 88%',
-          },
-        }
-      );
     }, sectionRef);
 
     // Magnetic hover on email link (desktop fine pointer only)
@@ -293,17 +276,8 @@ export default function ContactScene({ lang }) {
       </div>
 
       {/* Giant Display Word */}
-      <div className="relative z-10 my-10 overflow-hidden pb-3">
-        <div
-          aria-hidden="true"
-          className="contact-word display-lg flex whitespace-nowrap text-[var(--ink)]"
-        >
-          {copy.word.split('').map((ch, i) => (
-            <span key={i} className="contact-letter inline-block">
-              {ch}
-            </span>
-          ))}
-        </div>
+      <div className="relative z-10 my-10">
+        <DisplayWord word={copy.word} className="display-lg" />
         <h2 className="sr-only">{copy.word}</h2>
       </div>
 

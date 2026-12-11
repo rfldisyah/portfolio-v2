@@ -3,6 +3,7 @@ import { gsap, MOTION_TOKENS } from '../../lib/gsap';
 import { experiences } from '../../data/experience';
 import { siteConfig } from '../../data/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import DisplayWord from '../ui/DisplayWord';
 
 export default function ExperienceScene({ lang }) {
   const word = siteConfig.copy[lang].experience.word;
@@ -63,14 +64,12 @@ export default function ExperienceScene({ lang }) {
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-[var(--grid-gutter)] py-24"
     >
       {/* Giant Display Word */}
-      <div className="relative z-10 mb-14 overflow-hidden pb-2">
-        <div
-          aria-hidden="true"
-          className="exp-word display-lg text-[var(--ink)] md:whitespace-nowrap"
+      <div className="relative z-10 mb-14">
+        <DisplayWord
+          word={word}
+          className="display-lg"
           style={{ fontSize: 'clamp(2.8rem, 12.5vw, 14rem)' }}
-        >
-          {word}
-        </div>
+        />
         <h2 className="sr-only">{word}</h2>
       </div>
 

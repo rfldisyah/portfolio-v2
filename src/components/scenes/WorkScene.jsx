@@ -5,6 +5,7 @@ import { projects } from '../../data/projects';
 import { siteConfig } from '../../data/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import OutlinedButton from '../ui/OutlinedButton';
+import DisplayWord from '../ui/DisplayWord';
 
 const CLIP_ORIGINS = [
   'inset(100% 0% 0% 0%)',
@@ -28,21 +29,6 @@ export default function WorkScene({ lang }) {
     if (!section) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.work-word',
-        { yPercent: 45, opacity: 0.2 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1.0,
-          ease: MOTION_TOKENS.easeOutExpo,
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 78%',
-          },
-        }
-      );
-
       const panels = gsap.utils.toArray('.work-panel');
       panels.forEach((panel, idx) => {
         const frame = panel.querySelector('.work-frame');
@@ -94,13 +80,8 @@ export default function WorkScene({ lang }) {
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-[var(--grid-gutter)] py-24"
     >
       {/* Giant display word */}
-      <div className="relative z-10 mb-12 overflow-hidden pb-2">
-        <div
-          aria-hidden="true"
-          className="work-word display-lg whitespace-nowrap text-[var(--ink)]"
-        >
-          {copy.word}
-        </div>
+      <div className="relative z-10 mb-12">
+        <DisplayWord word={copy.word} className="display-lg" />
         <h2 className="sr-only">{copy.word}</h2>
       </div>
 
