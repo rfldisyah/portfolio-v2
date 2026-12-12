@@ -1,5 +1,6 @@
 import mockupSipangan from '../assets/mockup/mockup-sipangan.webp';
 import mockupVibesense from '../assets/mockup/mockup-vibesense.webp';
+import mockupLaz from '../assets/mockup/mockup-laz-amanah-madani.webp';
 
 export const projects = [
   {
@@ -79,42 +80,42 @@ export const projects = [
     slabColor: '#8FA6B8', // slate blue
   },
   {
-    slug: 'task-management',
+    slug: 'laz-amanah-madani',
     index: '03',
     title: {
-      en: 'Task Management Application',
-      id: 'Aplikasi Manajemen Tugas',
+      en: 'LAZ Amanah Madani — Zakat, Infaq & Waqf Platform',
+      id: 'LAZ Amanah Madani — Platform Zakat, Infak & Wakaf',
     },
-    shortTitle: 'Task Manager',
+    shortTitle: 'LAZ Amanah Madani',
     category: 'Web App',
-    year: '2024',
+    year: '2026',
     role: {
       en: 'Fullstack Developer',
       id: 'Fullstack Developer',
     },
-    stack: ['JavaScript', 'Tailwind CSS', 'Local Storage'],
+    stack: ['Laravel', 'Inertia.js', 'React', 'TypeScript', 'Tailwind CSS', 'MySQL', 'PWA', 'GSAP'],
     summary: {
-      en: 'A personal and collaborative task management system that helps users note down, schedule, and monitor work progress efficiently.',
-      id: 'Sistem manajemen tugas personal dan kolaboratif untuk mencatat, menjadwalkan, dan melacak progres pekerjaan secara efisien.',
+      en: 'A transparent zakat, infaq, and waqf management web platform and PWA for Lembaga Amil Zakat Amanah Madani Pekanbaru, featuring real-time fund summaries, segregated sharia accounts, and a staff portal.',
+      id: 'Platform web dan PWA pengelolaan zakat, infak, dan wakaf untuk Lembaga Amil Zakat Amanah Madani Kota Pekanbaru, lengkap dengan ringkasan kas real-time, rekening terpisah akad syariah, dan portal staf.',
     },
     narrative: {
       en: {
-        problem: 'TODO(content): Add problem statement for Task Management Application.',
-        solution: 'Implemented fast client-side task scheduling and persistent local state with a clean Tailwind CSS interface.',
-        result: 'TODO(content): Add outcome details.',
+        problem: 'Donors needed clear, real-time visibility into zakat collection, amil allocation limits, and distribution across the 8 verified Asnaf categories.',
+        solution: 'Built a fullstack Laravel + Inertia + React TypeScript PWA with real-time fund transparency cards, sharia-compliant segregated ledger flows, smooth GSAP/Lenis motion, and a dedicated staff portal.',
+        result: 'Deployed as an installable web app supporting dark mode, responsive mobile access, and transparent fund tracking for Pekanbaru donors.',
       },
       id: {
-        problem: 'TODO(content): Tambahkan latar belakang masalah Aplikasi Manajemen Tugas.',
-        solution: 'Mengimplementasikan penjadwalan tugas yang cepat dan penyimpanan persisten dengan antarmuka Tailwind CSS.',
-        result: 'TODO(content): Tambahkan detail hasil.',
+        problem: 'Masyarakat dan donatur membutuhkan transparansi real-time atas penghimpunan zakat, batas maksimal hak Amil 12,5%, serta penyaluran ke 8 golongan Asnaf terverifikasi.',
+        solution: 'Membangun aplikasi web dan PWA menggunakan Laravel, Inertia.js, React TypeScript, dan MySQL dengan kartu ringkasan kas real-time, alur akad terpisah syariah, animasi halus GSAP/Lenis, serta portal staf.',
+        result: 'Berhasil di-deploy sebagai aplikasi web yang dapat dipasang (PWA), mendukung mode gelap/terang, dan memudahkan transparansi dana lembaga.',
       },
     },
-    cover: 'https://images.unsplash.com/photo-1611224885990-ab7363d1f2a9?w=1200&h=800&fit=crop&q=80',
-    images: ['https://images.unsplash.com/photo-1611224885990-ab7363d1f2a9?w=1200&h=800&fit=crop&q=80'],
-    liveUrl: null,
-    repoUrl: null,
+    cover: mockupLaz,
+    images: [mockupLaz],
+    liveUrl: 'https://2455201084.fasilkom-unilak.my.id/',
+    repoUrl: 'https://github.com/rfldisyah/laz-amanah-madani',
     featured: true,
-    slabColor: '#2B3330', // graphite
+    slabColor: '#1B3B2E', // deep emerald
   },
   {
     slug: 'cafe-solter',
@@ -153,5 +154,43 @@ export const projects = [
     repoUrl: null,
     featured: false,
     slabColor: '#E9EAEC', // pearl
+  },
+  {
+    slug: 'task-management',
+    index: '05',
+    title: {
+      en: 'Task Management Application',
+      id: 'Aplikasi Manajemen Tugas',
+    },
+    shortTitle: 'Task Manager',
+    category: 'Web App',
+    year: '2024',
+    role: {
+      en: 'Fullstack Developer',
+      id: 'Fullstack Developer',
+    },
+    stack: ['JavaScript', 'Tailwind CSS', 'Local Storage'],
+    summary: {
+      en: 'A personal and collaborative task management system that helps users note down, schedule, and monitor work progress efficiently.',
+      id: 'Sistem manajemen tugas personal dan kolaboratif untuk mencatat, menjadwalkan, dan melacak progres pekerjaan secara efisien.',
+    },
+    narrative: {
+      en: {
+        problem: 'TODO(content): Add problem statement for Task Management Application.',
+        solution: 'Implemented fast client-side task scheduling and persistent local state with a clean Tailwind CSS interface.',
+        result: 'TODO(content): Add outcome details.',
+      },
+      id: {
+        problem: 'TODO(content): Tambahkan latar belakang masalah Aplikasi Manajemen Tugas.',
+        solution: 'Mengimplementasikan penjadwalan tugas yang cepat dan penyimpanan persisten dengan antarmuka Tailwind CSS.',
+        result: 'TODO(content): Tambahkan detail hasil.',
+      },
+    },
+    cover: 'https://images.unsplash.com/photo-1611224885990-ab7363d1f2a9?w=1200&h=800&fit=crop&q=80',
+    images: ['https://images.unsplash.com/photo-1611224885990-ab7363d1f2a9?w=1200&h=800&fit=crop&q=80'],
+    liveUrl: null,
+    repoUrl: null,
+    featured: false,
+    slabColor: '#2B3330', // graphite
   },
 ];
