@@ -195,6 +195,34 @@ export default function ProjectDetailPage({ lang, lenisRef }) {
           </div>
         )}
 
+        {/* Optional Team / Collaborators */}
+        {project.team?.length > 0 && (
+          <div className={`detail-reveal ${hideBeforeAnim}col-span-12 border-t border-[var(--line)] pt-10 lg:col-start-3 lg:col-span-8`}>
+            <h2 className="text-meta-mono mb-6 text-[10px] text-[var(--ink-faint)]">
+              {lang === 'id'
+                ? `04 / Tim (${project.team.length} Anggota)`
+                : `04 / Team (${project.team.length} Members)`}
+            </h2>
+            <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 md:grid-cols-3">
+              {project.team.map((member) => (
+                <div key={member.name} className="space-y-0.5">
+                  <p className="text-[13px] font-medium text-[var(--ink)]">
+                    {member.name}
+                  </p>
+                  <p className="text-meta-mono text-[10px] text-[var(--accent)]">
+                    {member.role}
+                  </p>
+                  {member.org && (
+                    <p className="text-[11px] text-[var(--ink-faint)]">
+                      {member.org}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Next Project */}
         <div className={`detail-reveal ${hideBeforeAnim}col-span-12 flex items-center justify-between border-t border-[var(--line)] pt-10 lg:col-start-3 lg:col-span-8`}>
           <span className="text-meta-mono text-[10px] text-[var(--ink-faint)]">
